@@ -13,6 +13,133 @@
 		</div>
 
 		<style>
+		.contact-subjects {
+			min-width: 0;
+			margin: 0 0 20px;
+			padding: 0;
+			border: 0;
+			text-align: left;
+		}
+		.contact-subjects legend {
+			margin-bottom: 8px;
+			padding: 0;
+			color: #333;
+			font-size: 1.1em;
+		}
+		.contact-subject-options {
+			padding: 8px 12px;
+			border: 2px solid #ddd;
+			border-radius: 5px;
+			background: #fff;
+		}
+		.contact-subject-option {
+			display: flex;
+			align-items: flex-start;
+			gap: 10px;
+			padding: 8px 0;
+			color: #333;
+			line-height: 1.5;
+			cursor: pointer;
+		}
+		.contact-subject-option input {
+			flex-shrink: 0;
+			width: 18px;
+			height: 18px;
+			margin: 3px 0 0;
+			accent-color: #388e3c;
+		}
+		.contact-subject-option:focus-within {
+			outline: 2px solid #388e3c;
+			outline-offset: 2px;
+			border-radius: 3px;
+		}
+		.plan-recommended {
+			background: #f0f8f1;
+			border-bottom: 1px solid #eee;
+		}
+		.plan-recommended-badge {
+			margin-left: 6px;
+			color: #388e3c;
+			font-size: 0.8em;
+			font-weight: bold;
+			white-space: nowrap;
+		}
+		.plan-info-button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 28px;
+			height: 28px;
+			margin-left: 6px;
+			padding: 0;
+			border: 1px solid #aaa;
+			border-radius: 50%;
+			background: #fff;
+			color: #555;
+			font: inherit;
+			font-weight: bold;
+			vertical-align: middle;
+			cursor: pointer;
+		}
+		.plan-info-button:hover {
+			background: #f0f7f0;
+			border-color: #4CAF50;
+		}
+		.plan-info-button:focus-visible,
+		.plan-info-close:focus-visible {
+			outline: 2px solid #388e3c;
+			outline-offset: 3px;
+		}
+		.plan-info-popover {
+			box-sizing: border-box;
+			width: 340px;
+			max-width: calc(100vw - 32px);
+			max-height: calc(100dvh - 32px);
+			overflow-y: auto;
+			padding: 20px;
+			border: 1px solid #ddd;
+			border-radius: 10px;
+			background: #fff;
+			color: #444;
+			box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+			text-align: left;
+			font-size: 0.95rem;
+			line-height: 1.8;
+		}
+		.plan-info-popover::backdrop {
+			background: transparent;
+		}
+		.plan-info-heading {
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 12px;
+			margin-bottom: 10px;
+		}
+		.plan-info-heading h4 {
+			margin: 0;
+			color: #333;
+			font-size: 1rem;
+		}
+		.plan-info-close {
+			flex-shrink: 0;
+			width: 28px;
+			height: 28px;
+			padding: 0;
+			border: 0;
+			border-radius: 4px;
+			background: #f5f5f5;
+			color: #666;
+			font-size: 20px;
+			cursor: pointer;
+		}
+		.plan-info-popover p {
+			margin: 0 0 10px;
+			padding: 0;
+		}
+		.plan-info-popover p:last-child {
+			margin-bottom: 0;
+		}
 		/* Responsive adjustments for mobile */
 		@media (max-width: 768px) {
 			.chapterType2 h1 {
@@ -55,10 +182,296 @@
 		{% endwith %}
 
 		{% if lang == 'jp' %}
-			<h1 style="font-size: 2.2em; margin-bottom: 30px; font-weight: normal;">Live2Dモデリング依頼受付</h1>
+			<h1 style="font-size: 2.2em; margin-bottom: 30px; font-weight: bold;">Live2Dモデリング依頼受付</h1>
 		{% else %}
-			<h1 style="font-size: 2.2em; margin-bottom: 30px; font-weight: normal;">Accepting Commission Requests</h1>
+			<h1 style="font-size: 2.2em; margin-bottom: 30px; font-weight: bold;">Accepting Commission Requests</h1>
 		{% endif %}
+
+		<!-- Pricing Section -->
+		<div style="max-width: 900px; margin: 0 auto 40px; background: #ffffff; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+			<h3 style="font-size: 1.8em; margin-bottom: 20px; color: #333; text-align: center;">
+				{% if lang == 'jp' %}料金表{% else %}Pricing{% endif %}
+			</h3>
+			<p style="font-size: 1.1em; color: #333; text-align: center; margin-bottom: 20px; font-weight: bold;">
+				{% if lang == 'jp' %}
+					ご注文から完成までの目安は約3か月です。
+				{% else %}
+					Estimated completion: approximately 3 months after your order is placed.
+				{% endif %}
+			</p>
+			<p style="font-size: 1em; color: #666; text-align: center; margin-bottom: 30px;">
+				{% if lang == 'jp' %}
+					※すべての納品物は商用利用可能です
+				{% else %}
+					* All deliverables are available for commercial use
+				{% endif %}
+			</p>
+
+			<table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+				<thead>
+					<tr style="background: #4CAF50; color: white;">
+						<th style="padding: 15px; text-align: left; border-bottom: 2px solid #ddd;">
+							{% if lang == 'jp' %}サービス内容{% else %}Service{% endif %}
+						</th>
+						<th style="padding: 15px; text-align: right; border-bottom: 2px solid #ddd;">
+							{% if lang == 'jp' %}料金{% else %}Price{% endif %}
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style="border-bottom: 1px solid #eee;">
+						<td style="padding: 15px;">
+							{% if lang == 'jp' %}VTuber用キャラクターデザイン＋パーツ分け{% else %}VTuber Character Design + Layer Separation{% endif %}
+						</td>
+						<td style="padding: 15px; text-align: right; font-weight: bold;">
+							{% if lang == 'jp' %}¥100,000〜{% else %}$500~{% endif %}
+						</td>
+					</tr>
+					<tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+						<td style="padding: 15px;">
+							{% if lang == 'jp' %}Live2Dモデリング（バストアップ）<br><span style="font-weight: bold; color: #333;">スタンダードプラン</span>{% else %}Live2D Rigging (Bust-up)<br><span style="font-weight: bold; color: #333;">Standard Plan</span>{% endif %}
+							<button type="button" class="plan-info-button" popovertarget="bust-up-plan-info" aria-label="{% if lang == 'jp' %}スタンダード・バストアッププランの詳しい説明{% else %}Standard Bust-up Plan details{% endif %}">?</button>
+						</td>
+						<td style="padding: 15px; text-align: right; font-weight: bold; white-space: nowrap;">
+							{% if lang == 'jp' %}¥120,000〜{% else %}$800~{% endif %}
+						</td>
+					</tr>
+					<tr class="plan-recommended">
+						<td style="padding: 15px;">
+							{% if lang == 'jp' %}Live2Dモデリング（全身）<br><span style="font-weight: bold; color: #333;">スタンダードプラン</span>{% else %}Live2D Rigging (Full Body)<br><span style="font-weight: bold; color: #333;">Standard Plan</span>{% endif %}
+							<span class="plan-recommended-badge">{% if lang == 'jp' %}おすすめ{% else %}Recommended{% endif %}</span>
+							<button type="button" class="plan-info-button" popovertarget="standard-plan-info" aria-label="{% if lang == 'jp' %}スタンダード・全身プランの詳しい説明{% else %}Standard Full Body Plan details{% endif %}">?</button>
+						</td>
+						<td style="padding: 15px; text-align: right; font-weight: bold; white-space: nowrap;">
+							{% if lang == 'jp' %}¥150,000〜{% else %}$1,000~{% endif %}
+						</td>
+					</tr>
+					<tr style="border-bottom: 1px solid #eee;">
+						<td style="padding: 15px;">
+							{% if lang == 'jp' %}Live2Dモデリング（全身）<br><span style="font-weight: bold; color: #333;">プロプラン（高品質）</span>{% else %}Live2D Rigging (Full Body)<br><span style="font-weight: bold; color: #333;">Pro Plan (High Quality)</span>{% endif %}
+							<button type="button" class="plan-info-button" popovertarget="pro-plan-info" aria-label="{% if lang == 'jp' %}プロプランの詳しい説明{% else %}Pro Plan details{% endif %}">?</button>
+						</td>
+						<td style="padding: 15px; text-align: right; font-weight: bold;">
+							{% if lang == 'jp' %}¥250,000〜{% else %}$1,600~{% endif %}
+						</td>
+					</tr>
+					<tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+						<td style="padding: 15px;">
+							{% if lang == 'jp' %}イラスト作成{% else %}Illustration{% endif %}
+						</td>
+						<td style="padding: 15px; text-align: right; font-weight: bold;">
+							{% if lang == 'jp' %}¥20,000〜{% else %}$150~{% endif %}
+						</td>
+					</tr>
+					<tr style="border-bottom: 1px solid #eee;">
+						<td style="padding: 15px;">
+							{% if lang == 'jp' %}キャラクターシート{% else %}Character Sheet{% endif %}
+						</td>
+						<td style="padding: 15px; text-align: right; font-weight: bold;">
+							{% if lang == 'jp' %}¥20,000〜{% else %}$150~{% endif %}
+						</td>
+					</tr>
+					<tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+						<td style="padding: 15px;">
+							{% if lang == 'jp' %}Live2Dアニメーション動画{% else %}Live2D Animation Video{% endif %}
+						</td>
+						<td style="padding: 15px; text-align: right; font-weight: bold;">
+							{% if lang == 'jp' %}¥80,000〜{% else %}$700~{% endif %}
+						</td>
+					</tr>
+					<tr style="border-bottom: 1px solid #eee;">
+						<td style="padding: 15px;">
+							{% if lang == 'jp' %}.cmo3ファイル譲渡{% else %}.cmo3 File Transfer{% endif %}
+						</td>
+						<td style="padding: 15px; text-align: right; font-weight: bold;">
+							{% if lang == 'jp' %}¥100,000〜{% else %}$1,000~{% endif %}
+						</td>
+					</tr>
+					<tr style="background: #f9f9f9;">
+						<td style="padding: 15px;">
+							{% if lang == 'jp' %}著作権譲渡＋著作者人格権の不行使{% else %}Copyright Transfer + Waiver of Moral Rights{% endif %}
+						</td>
+						<td style="padding: 15px; text-align: right; font-weight: bold;">
+							{% if lang == 'jp' %}¥100,000〜{% else %}$1,000~{% endif %}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<div id="bust-up-plan-info" class="plan-info-popover" popover="auto" role="dialog" aria-labelledby="bust-up-plan-title">
+				<div class="plan-info-heading">
+					<h4 id="bust-up-plan-title">{% if lang == 'jp' %}スタンダード（バストアップ）{% else %}Standard (Bust-up){% endif %}</h4>
+					<button type="button" class="plan-info-close" popovertarget="bust-up-plan-info" popovertargetaction="hide" aria-label="{% if lang == 'jp' %}閉じる{% else %}Close{% endif %}">&times;</button>
+				</div>
+				{% if lang == 'jp' %}
+					<p>顔の動きと表情に特化した、バストアップのスタンダードプランです。</p>
+					<p>下半身の動きは含まず、体の角度変化は最小限に抑えたモデルです。</p>
+				{% else %}
+					<p>A Standard Plan for bust-up models, focused on face movement and facial expressions.</p>
+					<p>Lower body motion is not included. Changes in body angle are kept to a minimum.</p>
+				{% endif %}
+			</div>
+			<div id="standard-plan-info" class="plan-info-popover" popover="auto" role="dialog" aria-labelledby="standard-plan-title">
+				<div class="plan-info-heading">
+					<h4 id="standard-plan-title">{% if lang == 'jp' %}スタンダード（全身）{% else %}Standard (Full Body){% endif %}</h4>
+					<button type="button" class="plan-info-close" popovertarget="standard-plan-info" popovertargetaction="hide" aria-label="{% if lang == 'jp' %}閉じる{% else %}Close{% endif %}">&times;</button>
+				</div>
+				{% if lang == 'jp' %}
+					<p>全身をモデリングし、豊かな顔の表情と配信のしやすさを重視したスタンダードプランです。</p>
+					<p>顔の動きは約30度に対応。大きな体の動きや、ステップなどの動きは含みません。</p>
+				{% else %}
+					<p>A Standard Plan with full-body rigging, focused on expressive facial animation and ease of streaming.</p>
+					<p>Supports face movement of approximately 30 degrees. Large body movements and stepping motions are not included.</p>
+				{% endif %}
+			</div>
+			<div id="pro-plan-info" class="plan-info-popover" popover="auto" role="dialog" aria-labelledby="pro-plan-title">
+				<div class="plan-info-heading">
+					<h4 id="pro-plan-title">{% if lang == 'jp' %}プロプラン（高品質）{% else %}Pro Plan (High Quality){% endif %}</h4>
+					<button type="button" class="plan-info-close" popovertarget="pro-plan-info" popovertargetaction="hide" aria-label="{% if lang == 'jp' %}閉じる{% else %}Close{% endif %}">&times;</button>
+				</div>
+				{% if lang == 'jp' %}
+					<p>顔の角度は60度近い動きに対応。細部までこだわってモデリングし、できる限り高いクオリティを追求する全身モデルです。</p>
+					<p>特殊なアニメーションの追加や、特殊なLive2Dモデリングにも対応可能です。</p>
+				{% else %}
+					<p>A full-body model supporting face angles of nearly 60 degrees. Every detail is carefully rigged to achieve the highest quality possible.</p>
+					<p>Special animations can be added, and specialized Live2D rigging is also available.</p>
+				{% endif %}
+			</div>
+
+			<script>
+			(() => {
+				const popovers = document.querySelectorAll('.plan-info-popover');
+				function positionPopover(popover) {
+					const trigger = document.querySelector('.plan-info-button[popovertarget="' + popover.id + '"]');
+					const anchor = trigger.getBoundingClientRect();
+					const box = popover.getBoundingClientRect();
+					const edge = 16;
+					const gap = 10;
+					const left = Math.max(edge, Math.min(anchor.left, window.innerWidth - box.width - edge));
+					const below = anchor.bottom + gap;
+					const top = below + box.height <= window.innerHeight - edge
+						? below : Math.max(edge, anchor.top - box.height - gap);
+					popover.style.margin = '0';
+					popover.style.inset = top + 'px auto auto ' + left + 'px';
+				}
+				popovers.forEach(popover => {
+					popover.addEventListener('toggle', event => {
+						if (event.newState === 'open') positionPopover(popover);
+					});
+				});
+				function repositionOpenPopover() {
+					popovers.forEach(popover => {
+						if (popover.matches(':popover-open')) positionPopover(popover);
+					});
+				}
+				window.addEventListener('resize', repositionOpenPopover);
+				document.addEventListener('scroll', repositionOpenPopover, { capture: true, passive: true });
+			})();
+			</script>
+
+			<p style="font-size: 0.95em; color: #888; text-align: center; line-height: 1.6;">
+				{% if lang == 'jp' %}
+					お見積もりのお問い合わせには、2日以内に返信いたします。
+				{% else %}
+					We will respond to quote inquiries within 2 days.
+				{% endif %}
+			</p>
+		</div>
+
+		<!-- Contact Section -->
+		<div id="contact-form" style="max-width: 900px; margin: 0 auto 40px; background: #f5f5f5; padding: 40px 20px; border-radius: 10px; box-sizing: border-box;">
+			<h3 style="font-size: 1.8em; margin-bottom: 20px;">{% if lang == 'jp' %}お問い合わせ{% else %}Contact{% endif %}</h3>
+			<p style="font-size: 1.1em; margin-bottom: 30px; color: #555;">
+				{% if lang == 'jp' %}
+					ご依頼のお問い合わせは以下のフォームからお願いします:
+				{% else %}
+					For commission inquiries, please fill out the form below:
+				{% endif %}
+			</p>
+
+			<form action="{{ url_for('contact_submit') }}" method="POST" style="max-width: 100%; margin: 0 auto;">
+				<input type="hidden" name="lang" value="{{ lang }}">
+				<div style="margin-bottom: 20px;">
+					<label for="name" style="display: block; font-size: 1.1em; margin-bottom: 8px; color: #333;">
+						{% if lang == 'jp' %}お名前{% else %}Name{% endif %} <span style="color: red;">*</span>
+					</label>
+					<input type="text" id="name" name="name" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; box-sizing: border-box;">
+				</div>
+
+				<div style="margin-bottom: 20px;">
+					<label for="email" style="display: block; font-size: 1.1em; margin-bottom: 8px; color: #333;">
+						{% if lang == 'jp' %}メールアドレス{% else %}Email{% endif %} <span style="color: red;">*</span>
+					</label>
+					<input type="email" id="email" name="email" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; box-sizing: border-box;">
+				</div>
+
+				<fieldset id="subject" class="contact-subjects" aria-describedby="subject-help">
+					<legend>{% if lang == 'jp' %}件名（複数選択可）{% else %}Subject (select multiple){% endif %} <span style="color: red;">*</span></legend>
+					<p id="subject-help" style="margin: 0 0 10px; padding: 0; color: #666; font-size: 0.9em;">{% if lang == 'jp' %}ご希望のサービスを1つ以上お選びください。{% else %}Please select one or more services.{% endif %}</p>
+					{% if lang == 'jp' %}
+						{% set subject_options = [
+							'VTuber用キャラクターデザイン＋パーツ分け',
+							'Live2Dモデリング（バストアップ） スタンダードプラン',
+							'Live2Dモデリング（全身） スタンダードプラン',
+							'Live2Dモデリング（全身） プロプラン（高品質）',
+							'イラスト作成', 'キャラクターシート', 'Live2Dアニメーション動画',
+							'.cmo3ファイル譲渡', '著作権譲渡＋著作者人格権の不行使', 'その他'
+						] %}
+					{% else %}
+						{% set subject_options = [
+							'VTuber Character Design + Layer Separation',
+							'Live2D Rigging (Bust-up) Standard Plan',
+							'Live2D Rigging (Full Body) Standard Plan',
+							'Live2D Rigging (Full Body) Pro Plan (High Quality)',
+							'Illustration', 'Character Sheet', 'Live2D Animation Video',
+							'.cmo3 File Transfer', 'Copyright Transfer + Waiver of Moral Rights', 'Other'
+						] %}
+					{% endif %}
+					<div class="contact-subject-options">
+						{% for service in subject_options %}
+							<label class="contact-subject-option" for="subject-{{ loop.index }}">
+								<input type="checkbox" id="subject-{{ loop.index }}" name="subject" value="{{ service }}">
+								<span>{{ service }}</span>
+							</label>
+						{% endfor %}
+					</div>
+				</fieldset>
+				<script>
+				(() => {
+					const group = document.getElementById('subject');
+					const choices = Array.from(group.querySelectorAll('input[name="subject"]'));
+					const message = {{ ('ご希望のサービスを1つ以上お選びください。' if lang == 'jp' else 'Please select one or more services.') | tojson }};
+					function updateValidity() {
+						choices[0].setCustomValidity(choices.some(choice => choice.checked) ? '' : message);
+					}
+					group.addEventListener('change', updateValidity);
+					updateValidity();
+				})();
+				</script>
+
+				<div style="margin-bottom: 20px;">
+					<label for="message" style="display: block; font-size: 1.1em; margin-bottom: 8px; color: #333;">
+						{% if lang == 'jp' %}メッセージ{% else %}Message{% endif %} <span style="color: red;">*</span>
+					</label>
+					<textarea id="message" name="message" required rows="8" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; box-sizing: border-box; resize: vertical;"></textarea>
+				</div>
+
+				<div style="text-align: center; margin-top: 30px;">
+					<button type="submit" style="padding: 15px 50px; background: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 1.2em; cursor: pointer; font-weight: bold;">
+						{% if lang == 'jp' %}送信{% else %}Send{% endif %}
+					</button>
+				</div>
+			</form>
+
+			<div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #ddd;">
+				<p style="font-size: 1em; color: #666; margin-bottom: 15px;">
+					{% if lang == 'jp' %}または直接メールでご連絡:{% else %}Or contact directly via email:{% endif %}
+				</p>
+				<p style="font-size: 1.2em; font-weight: bold; color: #333; margin-bottom: 30px; word-break: break-all; overflow-wrap: break-word;">
+					<a href="mailto:ninta.illustration@gmail.com" style="color: #4CAF50; text-decoration: none;">ninta.illustration@gmail.com</a>
+				</p>
+			</div>
+		</div>
 
 		<!-- Social Media Links -->
 		<div style="margin-bottom: 40px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; align-items: center;">
@@ -240,171 +653,6 @@
 					<strong>徳島ご当地ヒーロー蒼竜神マヴェル</strong> - VTuber化
 				</li>
 			</ul>
-		</div>
-
-		<!-- Pricing Section -->
-		<div style="max-width: 900px; margin: 0 auto 40px; background: #ffffff; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-			<h3 style="font-size: 1.8em; margin-bottom: 20px; color: #333; text-align: center;">
-				{% if lang == 'jp' %}料金表{% else %}Pricing{% endif %}
-			</h3>
-			<p style="font-size: 1em; color: #666; text-align: center; margin-bottom: 30px;">
-				{% if lang == 'jp' %}
-					※すべての納品物は商用利用可能です
-				{% else %}
-					* All deliverables are available for commercial use
-				{% endif %}
-			</p>
-
-			<table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
-				<thead>
-					<tr style="background: #4CAF50; color: white;">
-						<th style="padding: 15px; text-align: left; border-bottom: 2px solid #ddd;">
-							{% if lang == 'jp' %}サービス内容{% else %}Service{% endif %}
-						</th>
-						<th style="padding: 15px; text-align: right; border-bottom: 2px solid #ddd;">
-							{% if lang == 'jp' %}料金{% else %}Price{% endif %}
-						</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr style="border-bottom: 1px solid #eee;">
-						<td style="padding: 15px;">
-							{% if lang == 'jp' %}キャラクターデザイン{% else %}Character Design{% endif %}
-						</td>
-						<td style="padding: 15px; text-align: right; font-weight: bold;">
-							{% if lang == 'jp' %}¥100,000〜{% else %}$800~{% endif %}
-						</td>
-					</tr>
-					<tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
-						<td style="padding: 15px;">
-							{% if lang == 'jp' %}Live2Dモデリング（バストアップ）{% else %}Live2D Rigging (Bust-up){% endif %}
-						</td>
-						<td style="padding: 15px; text-align: right; font-weight: bold;">
-							{% if lang == 'jp' %}¥200,000〜{% else %}$1,800~{% endif %}
-						</td>
-					</tr>
-					<tr style="border-bottom: 1px solid #eee;">
-						<td style="padding: 15px;">
-							{% if lang == 'jp' %}Live2Dモデリング（全身）{% else %}Live2D Rigging (Full Body){% endif %}
-						</td>
-						<td style="padding: 15px; text-align: right; font-weight: bold;">
-							{% if lang == 'jp' %}¥250,000〜{% else %}$2,500~{% endif %}
-						</td>
-					</tr>
-					<tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
-						<td style="padding: 15px;">
-							{% if lang == 'jp' %}イラスト作成{% else %}Illustration{% endif %}
-						</td>
-						<td style="padding: 15px; text-align: right; font-weight: bold;">
-							{% if lang == 'jp' %}¥30,000〜{% else %}$200~{% endif %}
-						</td>
-					</tr>
-					<tr style="border-bottom: 1px solid #eee;">
-						<td style="padding: 15px;">
-							{% if lang == 'jp' %}Live2Dアニメーション動画{% else %}Live2D Animation Video{% endif %}
-						</td>
-						<td style="padding: 15px; text-align: right; font-weight: bold;">
-							{% if lang == 'jp' %}¥80,000〜{% else %}$700~{% endif %}
-						</td>
-					</tr>
-					<tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
-						<td style="padding: 15px;">
-							{% if lang == 'jp' %}.cmo3ファイル譲渡{% else %}.cmo3 File Transfer{% endif %}
-						</td>
-						<td style="padding: 15px; text-align: right; font-weight: bold;">
-							{% if lang == 'jp' %}¥100,000〜{% else %}$1,000~{% endif %}
-						</td>
-					</tr>
-					<tr>
-						<td style="padding: 15px;">
-							{% if lang == 'jp' %}著作権譲渡＋著作者人格権の不行使{% else %}Copyright Transfer + Waiver of Moral Rights{% endif %}
-						</td>
-						<td style="padding: 15px; text-align: right; font-weight: bold;">
-							{% if lang == 'jp' %}¥100,000〜{% else %}$1,000~{% endif %}
-						</td>
-					</tr>
-				</tbody>
-			</table>
-
-			<p style="font-size: 0.95em; color: #888; text-align: center; line-height: 1.6;">
-				{% if lang == 'jp' %}
-					※料金は内容により変動する場合がございます。詳細はお問い合わせください。
-				{% else %}
-					* Prices may vary depending on the details. Please contact us for more information.
-				{% endif %}
-			</p>
-		</div>
-
-		<!-- Contact Section -->
-		<div id="contact-form" style="max-width: 900px; margin: 0 auto; background: #f5f5f5; padding: 40px; border-radius: 10px;">
-			<h3 style="font-size: 1.8em; margin-bottom: 20px;">{% if lang == 'jp' %}お問い合わせ{% else %}Contact{% endif %}</h3>
-			<p style="font-size: 1.1em; margin-bottom: 30px; color: #555;">
-				{% if lang == 'jp' %}
-					ご依頼のお問い合わせは以下のフォームからお願いします:
-				{% else %}
-					For commission inquiries, please fill out the form below:
-				{% endif %}
-			</p>
-
-			<form action="{{ url_for('contact_submit') }}" method="POST" style="max-width: 700px; margin: 0 auto;">
-				<input type="hidden" name="lang" value="{{ lang }}">
-				<div style="margin-bottom: 20px;">
-					<label for="name" style="display: block; font-size: 1.1em; margin-bottom: 8px; color: #333;">
-						{% if lang == 'jp' %}お名前{% else %}Name{% endif %} <span style="color: red;">*</span>
-					</label>
-					<input type="text" id="name" name="name" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; box-sizing: border-box;">
-				</div>
-
-				<div style="margin-bottom: 20px;">
-					<label for="email" style="display: block; font-size: 1.1em; margin-bottom: 8px; color: #333;">
-						{% if lang == 'jp' %}メールアドレス{% else %}Email{% endif %} <span style="color: red;">*</span>
-					</label>
-					<input type="email" id="email" name="email" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; box-sizing: border-box;">
-				</div>
-
-				<div style="margin-bottom: 20px;">
-					<label for="subject" style="display: block; font-size: 1.1em; margin-bottom: 8px; color: #333;">
-						{% if lang == 'jp' %}件名{% else %}Subject{% endif %} <span style="color: red;">*</span>
-					</label>
-					<select id="subject" name="subject" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; box-sizing: border-box; background-color: white;">
-						{% if lang == 'jp' %}
-							<option value="">選択してください</option>
-							<option value="Vtuberデザイン+Live2Dモデリング">Vtuberデザイン+Live2Dモデリング</option>
-							<option value="キャラクターデザイン">キャラクターデザイン</option>
-							<option value="イラスト作成">イラスト作成</option>
-							<option value="アニメーション動画作成">アニメーション動画作成</option>
-						{% else %}
-							<option value="">Please select</option>
-							<option value="VTuber Design + Live2D Rigging">VTuber Design + Live2D Rigging</option>
-							<option value="Character Design">Character Design</option>
-							<option value="Illustration">Illustration</option>
-							<option value="Animation Video">Animation Video</option>
-						{% endif %}
-					</select>
-				</div>
-
-				<div style="margin-bottom: 20px;">
-					<label for="message" style="display: block; font-size: 1.1em; margin-bottom: 8px; color: #333;">
-						{% if lang == 'jp' %}メッセージ{% else %}Message{% endif %} <span style="color: red;">*</span>
-					</label>
-					<textarea id="message" name="message" required rows="8" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; box-sizing: border-box; resize: vertical;"></textarea>
-				</div>
-
-				<div style="text-align: center; margin-top: 30px;">
-					<button type="submit" style="padding: 15px 50px; background: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 1.2em; cursor: pointer; font-weight: bold;">
-						{% if lang == 'jp' %}送信{% else %}Send{% endif %}
-					</button>
-				</div>
-			</form>
-
-			<div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #ddd;">
-				<p style="font-size: 1em; color: #666; margin-bottom: 15px;">
-					{% if lang == 'jp' %}または直接メールでご連絡:{% else %}Or contact directly via email:{% endif %}
-				</p>
-				<p style="font-size: 1.2em; font-weight: bold; color: #333; margin-bottom: 30px;">
-					<a href="mailto:ninta.illustration@gmail.com" style="color: #4CAF50; text-decoration: none;">ninta.illustration@gmail.com</a>
-				</p>
-			</div>
 		</div>
 
 		{% if userid != 0 %}

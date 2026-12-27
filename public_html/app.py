@@ -459,9 +459,16 @@ def contact_submit():
     try:
         name = request.form.get('name', '')
         email = request.form.get('email', '')
-        subject = request.form.get('subject', '')
+        subjects = list(dict.fromkeys(value.strip() for value in request.form.getlist('subject') if value.strip()))
         message = request.form.get('message', '')
         lang = request.form.get('lang', 'jp')
+
+        if not subjects:
+            flash('ご希望のサービスを1つ以上お選びください。' if lang == 'jp'
+                  else 'Please select one or more services.', 'error')
+            return redirect(url_for('index_en' if lang == 'en' else 'index_jp', _anchor='contact-form'))
+
+        subject = ' / '.join(subjects)
 
         # Save to database
         con = get_db()
