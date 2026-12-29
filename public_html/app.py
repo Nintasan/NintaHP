@@ -334,6 +334,14 @@ def index():
     else:
         return redirect(url_for('index_en'))
 
+# Keep replaced artwork files available without listing them in the gallery.
+HIDDEN_VTUBER_IMAGES = {
+    'IA_Art_ForPosts_low.png',
+    'Tsukino_Art_ForPosts_low.png',
+    'PostForTTwitter.png',
+}
+
+
 def create_thumbnail(image_path, thumbnail_path, size=(600, 600)):
     """
     Create a thumbnail image for faster loading
@@ -380,7 +388,11 @@ def index_jp():
     vtuber_images = []
 
     if os.path.exists(vtuber_folder):
-        files = sorted([f for f in os.listdir(vtuber_folder) if f.lower().endswith(('.png', '.jpg', '.jpeg', '.gif'))])
+        files = sorted(
+            f for f in os.listdir(vtuber_folder)
+            if f.lower().endswith(('.png', '.jpg', '.jpeg', '.gif'))
+            and f not in HIDDEN_VTUBER_IMAGES
+        )
 
         for f in files:
             original_path = os.path.join(vtuber_folder, f)
@@ -408,7 +420,11 @@ def index_en():
     vtuber_images = []
 
     if os.path.exists(vtuber_folder):
-        files = sorted([f for f in os.listdir(vtuber_folder) if f.lower().endswith(('.png', '.jpg', '.jpeg', '.gif'))])
+        files = sorted(
+            f for f in os.listdir(vtuber_folder)
+            if f.lower().endswith(('.png', '.jpg', '.jpeg', '.gif'))
+            and f not in HIDDEN_VTUBER_IMAGES
+        )
 
         for f in files:
             original_path = os.path.join(vtuber_folder, f)
